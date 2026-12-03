@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Wallet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #003B73;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+.header img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.header h2 {
+  font-size: 25px;
+}
+
+.demo {
+  color: #a9d5ff;
+  font-size: 10px;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: #002d58;
+  padding: 5px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  gap: 4px;
+}
+
+.tabs button {
+  flex: 1 1 28%;
+  padding: 14px 5px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #a9c5df;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #14548c;
+  color: white;
+}
+
+.card {
+  background: #064477;
+  border: 1px solid #286394;
+  border-radius: 18px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 15px #00264a55;
+}
+
+.card p {
+  color: #c0d9ef;
+  font-size: 14px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.balance {
+  font-size: 40px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.robux {
+  font-size: 31px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.visa {
+  background: linear-gradient(135deg,#132d59,#0873bd);
+  border-radius: 19px;
+  padding: 24px;
+  min-height: 185px;
+  margin-bottom: 20px;
+  box-shadow: 0 7px 20px #001e3c77;
+}
+
+.visa-title {
+  font-size: 30px;
+  font-weight: bold;
+  font-style: italic;
+  text-align: right;
+}
+
+.visa-number {
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+.visa-balance {
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin-top: 13px;
+  border-radius: 11px;
+  border: 1px solid #5791c1;
+  background: #003765;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #9ab8d2;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 15px;
+  background: white;
+  color: #003B73;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.main-btn:disabled {
+  opacity: .6;
+}
+
+.history-item {
+  background: #003765;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-item small {
+  display: block;
+  color: #a9c5df;
+  margin-top: 7px;
+  font-size: 11px;
+}
+
+.amount {
+  font-weight: bold;
+  font-size: 17px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.pending {
+  color: #ffc45c;
+  font-size: 13px;
+  margin-top: 9px;
+  font-weight: bold;
+}
+
+.claimed {
+  color: #43db91;
+  font-size: 13px;
+  margin-top: 9px;
+  font-weight: bold;
+}
+
+.cancelled {
+  color: #ff8585;
+  font-size: 13px;
+  margin-top: 9px;
+  font-weight: bold;
+}
+
+.timer {
+  color: #ffc45c;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.message {
+  margin-top: 14px;
+  color: #c8e5ff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.info {
+  background: #003765;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  color: #c0d9ef;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.empty {
+  text-align: center;
+  color: #b5cce0;
+  padding: 25px 5px;
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  color: #a9c5df;
+  font-size: 10px;
+  margin: 35px 0 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+  <img src="https://static.vecteezy.com/system/resources/previews/027/127/470/non_2x/roblox-logo-roblox-icon-transparent-free-png.png">
+
+  <div>
+    <h2>Roblox Wallet</h2>
+    <div class="demo">PERSONAL DEMO WALLET</div>
+  </div>
+</div>
+
+<!-- MENU -->
+
+<div class="tabs">
+
+  <button class="active" onclick="showPage('home',this)">
+    Home
+  </button>
+
+  <button onclick="showPage('history',this)">
+    History
+  </button>
+
+  <button onclick="showPage('visa',this)">
+    VISA
+  </button>
+
+  <button onclick="showPage('earn',this)">
+    Earn Robux
+  </button>
+
+  <button onclick="showPage('withdraw',this)">
+    Withdraw
+  </button>
+
+</div>
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+  <div class="card">
+    <p>Available Balance</p>
+    <div class="balance" id="mainBalance">$297.00</div>
+  </div>
+
+  <div class="card">
+    <p>Earned Robux</p>
+    <div class="robux" id="mainRobux">80,500 R$</div>
+  </div>
+
+</div>
+
+<!-- HISTORY -->
+
+<div id="history" class="page">
+
+  <div class="card">
+    <p>Transaction History</p>
+
+    <h2 style="margin-top:12px">
+      All Activities
+    </h2>
+
+    <div id="historyList"></div>
+  </div>
+
+</div>
+
+<!-- VISA -->
+
+<div id="visa" class="page">
+
+  <div class="visa">
+
+    <div class="visa-title">VISA</div>
+
+    <div class="visa-number" id="visaNumber">
+      **** **** **** ----
+    </div>
+
+    <div class="visa-balance" id="cardBalance">
+      $0.00
+    </div>
+
+    <p style="margin-top:5px">
+      DEMO CARD BALANCE
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>My Demo Card</h3>
+
+    <p style="margin-top:12px">
+      Kartaning oxirgi 4 raqami
+    </p>
+
+    <input
+      id="cardLast4"
+      type="text"
+      maxlength="4"
+      inputmode="numeric"
+      placeholder="Oxirgi 4 raqam"
+    >
+
+    <button class="main-btn" onclick="saveCard()">
+      Save Card
+    </button>
+
+    <div class="message" id="cardMessage"></div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Transfer to VISA</h3>
+
+    <p style="margin-top:14px">
+      Available Wallet Balance
+    </p>
+
+    <h2 id="transferBalance" style="margin-top:10px">
+      $297.00
+    </h2>
+
+    <p style="margin-top:20px">
+      Enter transfer amount
+    </p>
+
+    <input
+      type="number"
+      id="transferAmount"
+      min="0.01"
+      step="0.01"
+      placeholder="Enter amount ($)"
+    >
+
+    <button class="main-btn" onclick="createVisaTransfer()">
+      Transfer Money
+    </button>
+
+    <div class="message" id="transferMessage">
+      Demo transfer: 3 hours 30 minutes.
+    </div>
+
+  </div>
+
+</div>
+
+<!-- EARN ROBUX -->
+
+<div id="earn" class="page">
+
+  <div class="card">
+
+    <p>Earned Robux Balance</p>
+
+    <div class="robux" id="earnBalance">
+      80,500 R$
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Earn Robux</h2>
+
+    <p style="margin-top:15px">
+      Start a one-hour demo earning session.
+    </p>
+
+    <div class="info">
+
+      SESSION REWARD
+
+      <h2 style="margin-top:8px;color:white">
+        +10,000 R$
+      </h2>
+
+      Duration: 01 Hour
+
+    </div>
+
+    <div id="earnStatus" class="message">
+      Hozircha sessiya boshlanmagan.
+    </div>
+
+    <div id="earnTimer" class="timer"></div>
+
+    <button
+      class="main-btn"
+      id="earnButton"
+      onclick="startEarning()"
+    >
+      Start Earning
+    </button>
+
+  </div>
+
+</div>
+
+<!-- WITHDRAW -->
+
+<div id="withdraw" class="page">
+
+  <div class="card">
+
+    <h2>Withdraw Robux</h2>
+
+    <p style="margin-top:15px">
+      Your Earned Robux
+    </p>
+
+    <div class="robux" id="withdrawRobux">
+      80,500 R$
+    </div>
+
+    <div class="info">
+
+      CONVERSION RATE
+
+      <h2 style="color:white;margin-top:8px">
+        80,000 R$ = $120.00
+      </h2>
+
+      <p style="margin-top:8px">
+        Processing time: 24 Hours
+      </p>
+
+    </div>
+
+    <p style="margin-top:20px">
+      Enter Robux amount
+    </p>
+
+    <input
+      type="number"
+      id="withdrawAmount"
+      min="1"
+      step="1"
+      placeholder="Enter Earned Robux"
+      oninput="calculateWithdraw()"
+    >
+
+    <div class="info">
+
+      You will receive:
+
+      <h2
+        id="withdrawResult"
+        style="margin-top:8px;color:#43db91"
+      >
+        $0.00
+      </h2>
+
+    </div>
+
+    <button class="main-btn" onclick="createWithdraw()">
+      Withdraw Robux
+    </button>
+
+    <div class="message" id="withdrawMessage"></div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  PERSONAL DEMO • NOT AN OFFICIAL ROBLOX WALLET
+</div>
+
+</div>
+
+<script>
+
+// =====================================
+// SAVE SYSTEM
+// =====================================
+
+const STORAGE_KEY = "roblox_wallet_demo_v2";
+
+function defaultData() {
+  return {
+    balance: 297,
+    robux: 80500,
+    cardBalance: 0,
+    cardLast4: "",
+    history: [],
+    earningSession: null
+  };
+}
+
+function loadData() {
+
+  try {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+      const old = JSON.parse(saved);
+
+      const result = {
+        ...defaultData(),
+        ...old,
+        history: Array.isArray(old.history)
+          ? old.history
+          : []
+      };
+
+      if (
+        old.pending &&
+        !result.history.some(
+          t => String(t.id) === String(old.pending.id)
+        )
+      ) {
+
+        result.history.unshift({
+          ...old.pending,
+          type: "visa",
+          endAt: old.pending.endAt ||
+            (old.pending.createdAt + 210 * 60000)
+        });
+
+      }
+
+      result.history.forEach(t => {
+
+        if (!t.type) t.type = "visa";
+
+        if (!t.status) t.status = "Pending";
+
+        if (t.status === "Pending" && !t.endAt) {
+          t.endAt = (t.createdAt || Date.now()) + 210 * 60000;
+        }
+
+      });
+
+      return result;
+
+    }
+
+  } catch(e) {
+
+    console.error("Loading error",e);
+
+  }
+
+  return defaultData();
+
+}
+
+let data = loadData();
+
+function saveData() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+  } catch(e) {
+
+    console.error("Saving error",e);
+
+  }
+
+}
+
+// =====================================
+// HELPERS
+// =====================================
+
+function money(value) {
+  return "$" + Number(value).toFixed(2);
+}
+
+function showPage(page,button) {
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".tabs button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  render();
+}
+
+function formatDate(time) {
+  return new Date(time).toLocaleString();
+}
+
+function getRemaining(endAt) {
+
+  const ms = Math.max(0,endAt-Date.now());
+
+  const h = Math.floor(ms/3600000);
+  const m = Math.floor((ms%3600000)/60000);
+  const s = Math.floor((ms%60000)/1000);
+
+  return (
+    String(h).padStart(2,"0") + "H : " +
+    String(m).padStart(2,"0") + "M : " +
+    String(s).padStart(2,"0") + "S"
+  );
+
+}
+
+function createTransaction(type,amount,endAt) {
+
+  const tx = {
+    id: Date.now() + Math.random(),
+    type: type,
+    amount: amount,
+    createdAt: Date.now(),
+    endAt: endAt,
+    status: "Pending"
+  };
+
+  data.history.unshift(tx);
+
+  saveData();
+
+  return tx;
+
+}
+
+// =====================================
+// VISA
+// =====================================
+
+function saveCard() {
+
+  const value =
+    document.getElementById("cardLast4").value.trim();
+
+  const message =
+    document.getElementById("cardMessage");
+
+  if (!/^\d{4}$/.test(value)) {
+
+    message.textContent = "4 ta raqam kiriting!";
+
+    return;
+
+  }
+
+  data.cardLast4 = value;
+
+  saveData();
+  render();
+
+  message.textContent = "Demo karta saqlandi!";
+
+}
+
+function createVisaTransfer() {
+
+  const amount = Number(
+    document.getElementById("transferAmount").value
+  );
+
+  const message =
+    document.getElementById("transferMessage");
+
+  if (!data.cardLast4) {
+    message.textContent = "Avval demo kartani saqlang!";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "To'g'ri miqdor kiriting!";
+    return;
+  }
+
+  const reserved = data.history
+    .filter(t => t.type === "visa" && t.status === "Pending")
+    .reduce((sum,t) => sum + Number(t.amount),0);
+
+  const available = data.balance - reserved;
+
+  if (amount > available + 0.000001) {
+    message.textContent =
+      "Mablag' yetarli emas yoki boshqa so'rovlar uchun band!";
+    return;
+  }
+
+  const endAt = Date.now() + 210 * 60 * 1000;
+
+  createTransaction("visa",amount,endAt);
+
+  document.getElementById("transferAmount").value = "";
+
+  message.textContent =
+    "Demo so'rov yaratildi! History bo'limida kuzating.";
+
+  render();
+
+}
+
+// =====================================
+// EARN ROBUX
+// =====================================
+
+function startEarning() {
+
+  if (data.earningSession) {
+
+    document.getElementById("earnStatus").textContent =
+      "Sessiya allaqachon davom etmoqda!";
+
+    return;
+
+  }
+
+  const endAt = Date.now() + 60 * 60 * 1000;
+
+  const tx = createTransaction("earn",10000,endAt);
+
+  data.earningSession = tx.id;
+
+  saveData();
+  render();
+
+}
+
+// =====================================
+// WITHDRAW CONVERSION
+// 80,000 R$ = $120
+// =====================================
+
+function calculateWithdraw() {
+
+  const amount = Number(
+    document.getElementById("withdrawAmount").value
+  );
+
+  const result =
+    document.getElementById("withdrawResult");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+
+    result.textContent = "$0.00";
+
+    return;
+
+  }
+
+  const dollars = amount * 120 / 80000;
+
+  result.textContent = money(dollars);
+
+}
+
+// =====================================
+// WITHDRAW REQUEST
+// =====================================
+
+function createWithdraw() {
+
+  const amount = Number(
+    document.getElementById("withdrawAmount").value
+  );
+
+  const message =
+    document.getElementById("withdrawMessage");
+
+  if (!Number.isInteger(amount) || amount < 1) {
+
+    message.textContent =
+      "To'g'ri butun Robux miqdorini kiriting!";
+
+    return;
+
+  }
+
+  if (amount > data.robux) {
+
+    message.textContent =
+      "Earned Robux yetarli emas!";
+
+    return;
+
+  }
+
+  const dollarAmount = amount * 120 / 80000;
+
+  // Robux so'rov yaratilganda band qilinadi
+  data.robux -= amount;
+
+  // 24 soatlik demo kutish
+  const endAt = Date.now() + 24 * 60 * 60 * 1000;
+
+  createTransaction("withdraw",amount,endAt);
+
+  document.getElementById("withdrawAmount").value = "";
+
+  document.getElementById("withdrawResult").textContent = "$0.00";
+
+  message.textContent =
+    "Demo Withdraw so'rovi yaratildi! 24 soatlik taymer boshlandi.";
+
+  saveData();
+  render();
+
+}
+
+// =====================================
+// COMPLETE TRANSACTIONS
+// =====================================
+
+function processTransactions() {
+
+  const now = Date.now();
+
+  let changed = false;
+
+  data.history.forEach(tx => {
+
+    if (
+      tx.status !== "Pending" ||
+      now < tx.endAt
+    ) return;
+
+    if (tx.type === "visa") {
+
+      const amount = Number(tx.amount);
+
+      if (amount <= data.balance) {
+
+        data.balance = Math.round(
+          (data.balance - amount) * 100
+        ) / 100;
+
+        data.cardBalance = Math.round(
+          (data.cardBalance + amount) * 100
+        ) / 100;
+
+        tx.status = "Claimed";
+
+      } else {
+
+        tx.status = "Cancelled";
+
+      }
+
+    }
+
+    else if (tx.type === "withdraw") {
+
+      // YANGI KURS: 80,000 R$ = $120
+      const dollars = Number(tx.amount) * 120 / 80000;
+
+      data.balance = Math.round(
+        (data.balance + dollars) * 100
+      ) / 100;
+
+      tx.status = "Claimed";
+
+    }
+
+    else if (tx.type === "earn") {
+
+      data.robux += 10000;
+
+      tx.status = "Claimed";
+
+      if (String(data.earningSession) === String(tx.id)) {
+        data.earningSession = null;
+      }
+
+    }
+
+    tx.completedAt = now;
+
+    changed = true;
+
+  });
+
+  if (changed) saveData();
+
+}
+
+// =====================================
+// HISTORY
+// =====================================
+
+function renderHistory() {
+
+  const list = document.getElementById("historyList");
+
+  list.innerHTML = "";
+
+  if (data.history.length === 0) {
+
+    list.innerHTML =
+      '<div class="empty">Hozircha tranzaksiyalar yo‘q.</div>';
+
+    return;
+
+  }
+
+  data.history.forEach(tx => {
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const info = document.createElement("div");
+
+    const title = document.createElement("strong");
+    const date = document.createElement("small");
+    const status = document.createElement("div");
+    const amount = document.createElement("div");
+
+    if (tx.type === "visa") {
+
+      title.textContent = "VISA Transfer";
+      amount.textContent = "-" + money(tx.amount);
+      amount.style.color = "#43db91";
+
+    }
+
+    else if (tx.type === "withdraw") {
+
+      title.textContent = "Robux Withdraw";
+      amount.textContent =
+        "-" + Number(tx.amount).toLocaleString() + " R$";
+      amount.style.color = "#43db91";
+
+    }
+
+    else {
+
+      title.textContent = "Earn Robux Session";
+      amount.textContent = "+10,000 R$";
+      amount.style.color = "#43db91";
+
+    }
+
+    date.textContent = formatDate(tx.createdAt);
+
+    if (tx.status === "Pending") {
+
+      status.className = "pending";
+      status.textContent = "PENDING";
+
+      const timer = document.createElement("div");
+      timer.className = "timer";
+      timer.textContent = getRemaining(tx.endAt);
+
+      status.appendChild(timer);
+
+    }
+
+    else if (tx.status === "Claimed") {
+
+      status.className = "claimed";
+      status.textContent = "✓ CLAIMED";
+
+    }
+
+    else {
+
+      status.className = "cancelled";
+      status.textContent = "CANCELLED";
+
+    }
+
+    amount.className = "amount";
+
+    info.appendChild(title);
+    info.appendChild(date);
+    info.appendChild(status);
+
+    item.appendChild(info);
+    item.appendChild(amount);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+// =====================================
+// RENDER
+// =====================================
+
+function render() {
+
+  document.getElementById("mainBalance").textContent =
+    money(data.balance);
+
+  document.getElementById("mainRobux").textContent =
+    Number(data.robux).toLocaleString() + " R$";
+
+  document.getElementById("earnBalance").textContent =
+    Number(data.robux).toLocaleString() + " R$";
+
+  document.getElementById("withdrawRobux").textContent =
+    Number(data.robux).toLocaleString() + " R$";
+
+  document.getElementById("cardBalance").textContent =
+    money(data.cardBalance);
+
+  document.getElementById("transferBalance").textContent =
+    money(data.balance);
+
+  document.getElementById("visaNumber").textContent =
+    data.cardLast4
+      ? "**** **** **** " + data.cardLast4
+      : "**** **** **** ----";
+
+  const session = data.history.find(
+    t => String(t.id) === String(data.earningSession)
+  );
+
+  const earnStatus = document.getElementById("earnStatus");
+  const earnTimer = document.getElementById("earnTimer");
+  const earnButton = document.getElementById("earnButton");
+
+  if (session && session.status === "Pending") {
+
+    earnStatus.textContent =
+      "Demo earning sessiyasi davom etmoqda!";
+
+    earnTimer.textContent =
+      getRemaining(session.endAt);
+
+    earnButton.disabled = true;
+    earnButton.textContent = "Session Running";
+
+  } else {
+
+    earnStatus.textContent =
+      "Yangi demo sessiyani boshlashingiz mumkin.";
+
+    earnTimer.textContent = "";
+
+    earnButton.disabled = false;
+    earnButton.textContent = "Start Earning";
+
+  }
+
+  renderHistory();
+
+}
+
+// =====================================
+// START
+// =====================================
+
+function updateApp() {
+
+  processTransactions();
+
+  render();
+
+}
+
+updateApp();
+
+setInterval(updateApp,1000);
+
+document.addEventListener("visibilitychange",() => {
+
+  if (!document.hidden) updateApp();
+
+});
+
+window.addEventListener("pagehide",saveData);
+
+</script>
+
+</body>
+</html>
