@@ -3,880 +3,556 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roblox Wallet</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#003B73;color:white;font-family:Arial,sans-serif;padding:18px}
-.container{max-width:450px;margin:auto}
-.header{display:flex;align-items:center;gap:12px;margin:20px 0 30px}
-.header img{width:55px;height:55px;object-fit:contain}
-.header h2{font-size:25px}
-.demo{color:#a9d5ff;font-size:10px;margin-top:5px;letter-spacing:2px}
-.tabs{display:flex;flex-wrap:wrap;background:#002d58;padding:5px;border-radius:15px;margin-bottom:25px;gap:4px}
-.tabs button{flex:1 1 28%;padding:14px 5px;border:none;border-radius:10px;background:transparent;color:#a9c5df;font-size:14px}
-.tabs button.active{background:#14548c;color:white}
+*{box-sizing:border-box}
+body{margin:0;background:#003b73;color:white;font-family:Arial;padding:18px}
+.app{max-width:460px;margin:auto}
+header{display:flex;align-items:center;gap:12px;margin:20px 0 30px}
+header img{width:55px;height:55px;object-fit:contain}
+header h2{margin:0;font-size:25px}
+header small{color:#a9d5ff;letter-spacing:2px}
+nav{display:flex;flex-wrap:wrap;background:#002c56;border-radius:15px;padding:5px;gap:4px;margin-bottom:22px}
+nav button{flex:1 1 27%;border:0;border-radius:10px;padding:14px 4px;background:transparent;color:#b7d1e9;font-size:14px}
+nav button.active{background:#15588e;color:white}
 .page{display:none}
 .page.active{display:block}
-.card{background:#064477;border:1px solid #286394;border-radius:18px;padding:23px;margin-bottom:18px;box-shadow:0 5px 15px #00264a55}
-.card p{color:#c0d9ef;font-size:14px}
-.balance{font-size:40px;font-weight:bold;margin-top:12px}
-.robux{font-size:31px;font-weight:bold;margin-top:12px}
-.visa{background:linear-gradient(135deg,#132d59,#0873bd);border-radius:19px;padding:24px;min-height:185px;margin-bottom:20px}
-.visa-title{font-size:30px;font-weight:bold;font-style:italic;text-align:right}
-.visa-number{font-size:19px;letter-spacing:3px;margin-top:30px}
-.visa-balance{margin-top:18px;font-size:32px;font-weight:bold}
-input{width:100%;padding:16px;margin-top:13px;border-radius:11px;border:1px solid #5791c1;background:#003765;color:white;font-size:16px;outline:none}
-input::placeholder{color:#9ab8d2}
-.main-btn{width:100%;padding:16px;border:none;border-radius:12px;margin-top:15px;background:white;color:#003B73;font-weight:bold;font-size:16px;cursor:pointer}
-.main-btn:disabled{opacity:.5;cursor:not-allowed}
-.history-item{background:#003765;border-radius:14px;padding:17px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.history-item small{display:block;color:#a9c5df;margin-top:7px;font-size:11px}
-.amount{font-weight:bold;font-size:16px;white-space:nowrap;text-align:right}
-.pending{color:#ffc45c;font-size:13px;margin-top:9px;font-weight:bold}
-.claimed{color:#43db91;font-size:13px;margin-top:9px;font-weight:bold}
-.cancelled{color:#ff8585;font-size:13px;margin-top:9px;font-weight:bold}
-.timer{color:#ffc45c;font-size:14px;font-weight:bold;margin-top:8px}
-.message{margin-top:14px;color:#c8e5ff;font-size:13px;line-height:1.5}
-.info{background:#003765;border-radius:12px;padding:15px;margin-top:15px;color:#c0d9ef;font-size:13px;line-height:1.6}
-.empty{text-align:center;color:#b5cce0;padding:25px 5px;font-size:14px}
-.footer{text-align:center;color:#a9c5df;font-size:10px;margin:35px 0 15px}
-.promo-box{background:#003765;border:1px solid #286394;border-radius:14px;padding:17px;margin-top:18px}
-.promo-title{font-size:21px;font-weight:bold;margin-bottom:9px}
-.promo-success{color:#43db91}
-.promo-error{color:#ff9999}
-.promo-code{color:#ffc45c;font-weight:bold}
+.card{background:#084777;border:1px solid #286394;border-radius:18px;padding:22px;margin-bottom:18px}
+p{color:#c3d9ed}
+.big{font-size:39px;font-weight:bold;margin-top:12px}
+.robux{font-size:30px;font-weight:bold;margin-top:12px}
+input{width:100%;padding:16px;margin-top:12px;background:#003765;color:white;border:1px solid #5791c1;border-radius:11px;font-size:16px}
+button.action{width:100%;padding:16px;border:0;border-radius:12px;background:white;color:#003b73;font-size:16px;font-weight:bold;margin-top:14px}
+button:disabled{opacity:.5}
+.info{background:#003765;padding:14px;border-radius:12px;margin-top:14px;color:#c3d9ed;line-height:1.6}
+.visa{background:linear-gradient(135deg,#142e5d,#0879bd);padding:25px;border-radius:18px;margin-bottom:20px}
+.visa h1{text-align:right;font-style:italic}
+.item{background:#003765;padding:16px;border-radius:13px;margin-top:13px;display:flex;justify-content:space-between;gap:10px}
+.item small{display:block;color:#a9c5df;margin-top:7px;font-size:11px}
+.amount{font-weight:bold;white-space:nowrap;color:#43db91}
+.pending{color:#ffc45c;font-weight:bold;margin-top:9px;font-size:13px}
+.claimed{color:#43db91;font-weight:bold;margin-top:9px;font-size:13px}
+.timer{color:#ffc45c;margin-top:8px;font-weight:bold;font-size:13px}
+.message{font-size:13px;margin-top:13px;line-height:1.5}
+footer{text-align:center;color:#a9c5df;font-size:10px;margin:35px 0}
 </style>
 </head>
-
 <body>
-<div class="container">
+<div class="app">
 
-<div class="header">
+<header>
 <img src="https://static.vecteezy.com/system/resources/previews/027/127/470/non_2x/roblox-logo-roblox-icon-transparent-free-png.png">
 <div>
 <h2>Roblox Wallet</h2>
-<div class="demo">PERSONAL DEMO WALLET</div>
+<small>PERSONAL DEMO WALLET</small>
 </div>
-</div>
+</header>
 
-<div class="tabs">
-<button class="active" onclick="showPage('home',this)">Home</button>
-<button onclick="showPage('history',this)">History</button>
-<button onclick="showPage('visa',this)">VISA</button>
-<button onclick="showPage('earn',this)">Earn Robux</button>
-<button onclick="showPage('withdraw',this)">Withdraw</button>
-</div>
+<nav>
+<button class="active" onclick="page('home',this)">Home</button>
+<button onclick="page('history',this)">History</button>
+<button onclick="page('visa',this)">VISA</button>
+<button onclick="page('earn',this)">Earn Robux</button>
+<button onclick="page('withdraw',this)">Withdraw</button>
+</nav>
 
-<!-- HOME -->
-<div id="home" class="page active">
+<section id="home" class="page active">
 <div class="card">
 <p>Available Balance</p>
-<div class="balance" id="mainBalance">$297.00</div>
+<div class="big" id="balance">$297.00</div>
 </div>
 <div class="card">
 <p>Earned Robux</p>
-<div class="robux" id="mainRobux">80,500 R$</div>
+<div class="robux" id="robux">80,500 R$</div>
 </div>
-</div>
+</section>
 
-<!-- HISTORY -->
-<div id="history" class="page">
+<section id="history" class="page">
 <div class="card">
 <p>Transaction History</p>
-<h2 style="margin-top:12px">All Activities</h2>
+<h2>All Activities</h2>
 <div id="historyList"></div>
 </div>
-</div>
+</section>
 
-<!-- VISA -->
-<div id="visa" class="page">
-
+<section id="visa" class="page">
 <div class="visa">
-<div class="visa-title">VISA</div>
-<div class="visa-number" id="visaNumber">**** **** **** ----</div>
-<div class="visa-balance" id="cardBalance">$0.00</div>
-<p style="margin-top:5px">DEMO CARD BALANCE</p>
+<h1>VISA</h1>
+<div id="cardNumber">**** **** **** ----</div>
+<div class="big" id="cardBalance">$0.00</div>
+<p>DEMO CARD BALANCE</p>
 </div>
-
 <div class="card">
-<h3>My Demo Card</h3>
-<p style="margin-top:12px">Kartangizning oxirgi 4 raqami</p>
-<input id="cardLast4" maxlength="4" inputmode="numeric" placeholder="Oxirgi 4 raqam">
-<button class="main-btn" onclick="saveCard()">Save Card</button>
-<div class="message" id="cardMessage"></div>
+<h2>My Demo Card</h2>
+<p>Kartangizning oxirgi 4 raqami</p>
+<input id="last4" maxlength="4" inputmode="numeric" placeholder="Oxirgi 4 raqam">
+<button class="action" onclick="saveCard()">Save Card</button>
+<p id="cardMessage"></p>
 </div>
-
 <div class="card">
-<h3>Transfer to VISA</h3>
-<p style="margin-top:14px">Available Wallet Balance</p>
-<h2 id="transferBalance" style="margin-top:10px">$297.00</h2>
-<p style="margin-top:20px">Enter transfer amount</p>
-<input type="number" id="transferAmount" min="0.01" step="0.01" placeholder="Enter amount ($)">
-<button class="main-btn" onclick="createVisaTransfer()">Transfer Money</button>
-<div class="message" id="transferMessage">Demo transfer: 3 hours 30 minutes.</div>
+<h2>Transfer to VISA</h2>
+<p>Available Wallet Balance</p>
+<div class="big" id="visaAvailable">$297.00</div>
+<input id="visaAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount ($)">
+<button class="action" onclick="visaTransfer()">Transfer Money</button>
+<p>Demo processing time: 3H 30M</p>
 </div>
-</div>
+</section>
 
-<!-- EARN ROBUX -->
-<div id="earn" class="page">
-<div class="card">
-<p>Earned Robux Balance</p>
-<div class="robux" id="earnBalance">80,500 R$</div>
-</div>
-
+<section id="earn" class="page">
 <div class="card">
 <h2>Earn Robux</h2>
-<p style="margin-top:15px">Start a one-hour demo earning session.</p>
+<p>One-hour demo earning session</p>
 <div class="info">
-SESSION REWARD
-<h2 style="margin-top:8px;color:white">+10,000 R$</h2>
-Duration: 01 Hour
+<h2>+10,000 R$</h2>
+Duration: 1 Hour
 </div>
-<div id="earnStatus" class="message">Hozircha sessiya boshlanmagan.</div>
+<p id="earnMessage">Sessiya boshlanmagan.</p>
 <div id="earnTimer" class="timer"></div>
-<button class="main-btn" id="earnButton" onclick="startEarning()">Start Earning</button>
+<button class="action" id="earnButton" onclick="startEarn()">Start Earning</button>
 </div>
-</div>
+</section>
 
-<!-- WITHDRAW -->
-<div id="withdraw" class="page">
-
+<section id="withdraw" class="page">
 <div class="card">
 <h2>Withdraw Robux</h2>
-<p style="margin-top:15px">Your Earned Robux</p>
+<p>Your Earned Robux</p>
 <div class="robux" id="withdrawRobux">80,500 R$</div>
-
 <div class="info">
-CONVERSION RATE
-<h2 style="color:white;margin-top:8px">80,000 R$ = $120.00</h2>
-<p style="margin-top:8px">Processing time: 24 Hours</p>
+80,000 R$ = $120.00<br>
+Processing: 24 Hours
 </div>
-
-<p style="margin-top:20px">Enter Robux amount</p>
-<input type="number" id="withdrawAmount" min="1" step="1" placeholder="Enter Earned Robux" oninput="calculateWithdraw()">
-
+<input id="withdrawAmount" type="number" placeholder="Enter Robux amount" oninput="calculate()">
 <div class="info">
 You will receive:
-<h2 id="withdrawResult" style="margin-top:8px;color:#43db91">$0.00</h2>
+<h2 id="conversion">$0.00</h2>
+</div>
+<button class="action" onclick="withdrawRobux()">Withdraw Robux</button>
+<p id="withdrawMessage"></p>
 </div>
 
-<button class="main-btn" onclick="createWithdraw()">Withdraw Robux</button>
-<div class="message" id="withdrawMessage"></div>
-</div>
-
-<!-- PROMOCODES -->
-<div class="card" id="promocodes">
-<div class="promo-title">🎁 Promocodes</div>
-<p>Enter your promotional code to receive a reward.</p>
-
-<input
-id="promoInput"
-type="text"
-placeholder="Enter Promocode"
-autocomplete="off"
->
-
-<button
-class="main-btn"
-id="promoButton"
-onclick="redeemPromocode()"
->
-REDEEM CODE
-</button>
-
-<div id="promoMessage" class="message">
-Promocode ro'yxati GitHub'dan tekshiriladi.
-</div>
-
+<div class="card">
+<h2>🎁 Promocodes</h2>
+<p>Enter your promotional code</p>
+<input id="promoInput" placeholder="Enter Promocode" autocomplete="off">
+<button class="action" id="promoButton" onclick="redeem()">REDEEM CODE</button>
+<div id="promoMessage" class="message">GitHub'dan tekshiriladi.</div>
 <div class="info">
-<strong>How it works</strong><br>
-• Each code can be redeemed once on this browser.<br>
-• EarnedRobux rewards go to Robux balance.<br>
-• Money rewards go to Wallet balance.<br>
-• Every redeemed code appears in History.
+• EarnedRobux → Robux balansiga<br>
+• Money → Dollar balansiga<br>
+• Mukofot History'ga yoziladi<br>
+• Ishlatilgan kod qayta ishlatilmaydi
 </div>
 </div>
+</section>
 
-</div>
-
-<div class="footer">
-PERSONAL DEMO • NOT AN OFFICIAL ROBLOX WALLET
-</div>
-
+<footer>PERSONAL DEMO • NOT AN OFFICIAL ROBLOX WALLET</footer>
 </div>
 
 <script>
+"use strict";
 
-// ==================================
-// CONFIG
-// ==================================
+// SETTINGS
+const KEY="roblox_wallet_demo_v2";
+const PROMO_URL="https://raw.githubusercontent.com/ploganrosamaxa2013-tech/Promocodes/refs/heads/main/index.html";
 
-const STORAGE_KEY = "roblox_wallet_demo_v2";
-
-const PROMOCODE_URL =
-"https://raw.githubusercontent.com/ploganrosamaxa2013-tech/Promocodes/refs/heads/main/index.html";
-
-// ==================================
-// DEFAULT DATA
-// ==================================
-
-function defaultData(){
-return {
-balance:297,
-robux:80500,
-cardBalance:0,
-cardLast4:"",
-history:[],
-earningSession:null,
-usedPromocodes:[]
-};
-}
-
-// ==================================
-// LOAD AND SAVE
-// ==================================
-
-function loadData(){
-
-try{
-const saved=localStorage.getItem(STORAGE_KEY);
-
-if(saved){
-const old=JSON.parse(saved);
-
-const result={
-...defaultData(),
-...old,
-history:Array.isArray(old.history)?old.history:[],
-usedPromocodes:Array.isArray(old.usedPromocodes)?old.usedPromocodes:[]
+const initial={
+ balance:297,
+ robux:80500,
+ cardBalance:0,
+ last4:"",
+ history:[],
+ usedPromocodes:[],
+ earningId:null
 };
 
-if(old.pending &&
-!result.history.some(t=>String(t.id)===String(old.pending.id))){
-result.history.unshift({
-...old.pending,
-type:"visa",
-endAt:old.pending.endAt ||
-(old.pending.createdAt+210*60000)
-});
+function load(){
+ try{
+  const old=JSON.parse(localStorage.getItem(KEY));
+  if(old && typeof old==="object"){
+   return {
+    ...initial,
+    ...old,
+    history:Array.isArray(old.history)?old.history:[],
+    usedPromocodes:Array.isArray(old.usedPromocodes)?old.usedPromocodes:[]
+   };
+  }
+ }catch(e){console.error(e)}
+ return {...initial,history:[],usedPromocodes:[]};
 }
 
-result.history.forEach(t=>{
-if(!t.type)t.type="visa";
-if(!t.status)t.status="Pending";
-if(t.status==="Pending"&&!t.endAt){
-t.endAt=(t.createdAt||Date.now())+210*60000;
-}
-});
+let data=load();
+let promoBusy=false;
 
-return result;
-}
-}catch(e){
-console.error(e);
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
 }
 
-return defaultData();
+function money(n){
+ return "$"+Number(n).toFixed(2);
 }
 
-let data=loadData();
-
-function saveData(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+function addHistory(type,amount,extra={}){
+ const tx={
+  id:Date.now()+Math.random(),
+  type,
+  amount,
+  created:Date.now(),
+  status:"Pending",
+  ...extra
+ };
+ data.history.unshift(tx);
+ save();
+ return tx;
 }
 
-// ==================================
-// HELPERS
-// ==================================
-
-function money(value){
-return "$"+Number(value).toFixed(2);
+// NAVIGATION
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ render();
 }
 
-function formatDate(time){
-return new Date(time).toLocaleString();
-}
-
-function getRemaining(endAt){
-
-const ms=Math.max(0,endAt-Date.now());
-
-const h=Math.floor(ms/3600000);
-const m=Math.floor((ms%3600000)/60000);
-const s=Math.floor((ms%60000)/1000);
-
-return String(h).padStart(2,"0")+"H : "+
-String(m).padStart(2,"0")+"M : "+
-String(s).padStart(2,"0")+"S";
-}
-
-function showPage(page,button){
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
-document.getElementById(page).classList.add("active");
-
-document.querySelectorAll(".tabs button").forEach(b=>{
-b.classList.remove("active");
-});
-
-button.classList.add("active");
-render();
-}
-
-function createTransaction(type,amount,endAt,extra={}){
-
-const tx={
-id:Date.now()+Math.random(),
-type,
-amount,
-createdAt:Date.now(),
-endAt,
-status:"Pending",
-...extra
-};
-
-data.history.unshift(tx);
-saveData();
-
-return tx;
-}
-
-// ==================================
 // VISA
-// ==================================
-
 function saveCard(){
-
-const value=document.getElementById("cardLast4").value.trim();
-const message=document.getElementById("cardMessage");
-
-if(!/^\d{4}$/.test(value)){
-message.textContent="4 ta raqam kiriting!";
-return;
+ const n=document.getElementById("last4").value.trim();
+ if(!/^\d{4}$/.test(n)){
+  document.getElementById("cardMessage").textContent="4 ta raqam kiriting.";
+  return;
+ }
+ data.last4=n;
+ save();
+ render();
+ document.getElementById("cardMessage").textContent="Demo karta saqlandi.";
 }
 
-data.cardLast4=value;
-saveData();
-render();
+function visaTransfer(){
+ const amount=Number(document.getElementById("visaAmount").value);
+ const pending=data.history
+  .filter(x=>x.type==="visa"&&x.status==="Pending")
+  .reduce((s,x)=>s+x.amount,0);
 
-message.textContent="Demo karta saqlandi!";
+ if(!data.last4){
+  alert("Avval demo kartani saqlang.");
+  return;
+ }
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("To'g'ri miqdor kiriting.");
+  return;
+ }
+ if(amount>data.balance-pending+0.000001){
+  alert("Balans yetarli emas.");
+  return;
+ }
+
+ addHistory("visa",amount,{
+  end:Date.now()+210*60000
+ });
+ document.getElementById("visaAmount").value="";
+ render();
 }
 
-function createVisaTransfer(){
-
-const amount=Number(document.getElementById("transferAmount").value);
-const message=document.getElementById("transferMessage");
-
-if(!data.cardLast4){
-message.textContent="Avval demo kartani saqlang!";
-return;
+// EARN
+function startEarn(){
+ if(data.earningId){
+  alert("Sessiya davom etmoqda.");
+  return;
+ }
+ const tx=addHistory("earn",10000,{
+  end:Date.now()+3600000
+ });
+ data.earningId=tx.id;
+ save();
+ render();
 }
 
-if(!Number.isFinite(amount)||amount<=0){
-message.textContent="To'g'ri miqdor kiriting!";
-return;
-}
-
-const reserved=data.history
-.filter(t=>t.type==="visa"&&t.status==="Pending")
-.reduce((sum,t)=>sum+Number(t.amount),0);
-
-if(amount>data.balance-reserved+0.000001){
-message.textContent="Mablag' yetarli emas!";
-return;
-}
-
-createTransaction("visa",amount,Date.now()+210*60000);
-
-document.getElementById("transferAmount").value="";
-message.textContent="Demo so'rov yaratildi! History'da kuzating.";
-
-render();
-}
-
-// ==================================
-// EARN ROBUX
-// ==================================
-
-function startEarning(){
-
-if(data.earningSession){
-document.getElementById("earnStatus").textContent=
-"Sessiya allaqachon davom etmoqda!";
-return;
-}
-
-const tx=createTransaction(
-"earn",
-10000,
-Date.now()+60*60*1000
-);
-
-data.earningSession=tx.id;
-
-saveData();
-render();
-}
-
-// ==================================
 // WITHDRAW
-// ==================================
-
-function calculateWithdraw(){
-
-const amount=Number(document.getElementById("withdrawAmount").value);
-
-document.getElementById("withdrawResult").textContent=
-amount>0&&Number.isFinite(amount)
-?money(amount*120/80000)
-:"$0.00";
+function calculate(){
+ const n=Number(document.getElementById("withdrawAmount").value);
+ document.getElementById("conversion").textContent=
+  n>0&&Number.isFinite(n)?money(n*120/80000):"$0.00";
 }
 
-function createWithdraw(){
+function withdrawRobux(){
+ const n=Number(document.getElementById("withdrawAmount").value);
+ if(!Number.isSafeInteger(n)||n<=0||n>data.robux){
+  alert("Robux miqdorini tekshiring.");
+  return;
+ }
 
-const amount=Number(document.getElementById("withdrawAmount").value);
-const message=document.getElementById("withdrawMessage");
-
-if(!Number.isInteger(amount)||amount<1){
-message.textContent="To'g'ri butun Robux miqdorini kiriting!";
-return;
+ data.robux-=n;
+ addHistory("withdraw",n,{
+  end:Date.now()+86400000
+ });
+ document.getElementById("withdrawAmount").value="";
+ calculate();
+ save();
+ render();
+ document.getElementById("withdrawMessage").textContent="Demo so'rov yaratildi.";
 }
 
-if(amount>data.robux){
-message.textContent="Earned Robux yetarli emas!";
-return;
-}
-
-data.robux-=amount;
-
-createTransaction(
-"withdraw",
-amount,
-Date.now()+24*60*60*1000
-);
-
-document.getElementById("withdrawAmount").value="";
-document.getElementById("withdrawResult").textContent="$0.00";
-
-message.textContent="Demo Withdraw so'rovi yaratildi!";
-
-saveData();
-render();
-}
-
-// ==================================
 // PROMOCODE PARSER
-// ==================================
+async function getCodes(){
+ const response=await fetch(PROMO_URL+"?t="+Date.now(),{
+  cache:"no-store"
+ });
+ if(!response.ok)throw Error("GitHub fayli yuklanmadi.");
 
-async function getPromocodes(){
+ const content=await response.text();
+ const codes=[];
+ const regex=/\{\s*([^{}]+?)\s*\}/g;
+ let match;
 
-const response=await fetch(
-PROMOCODE_URL+"?t="+Date.now(),
-{cache:"no-store"}
-);
+ while((match=regex.exec(content))!==null){
+  const line=match[1].trim();
+  const parsed=line.match(
+   /^(.+?)\s*-\s*\((EarnedRobux|Money)\)\s*\[(\d+(?:\.\d+)?)\]$/
+  );
 
-if(!response.ok){
-throw new Error("GitHub faylini yuklab bo'lmadi.");
+  if(!parsed)continue;
+
+  const code=parsed[1].trim();
+  const type=parsed[2];
+  const amount=Number(parsed[3]);
+
+  if(!code||!Number.isFinite(amount)||amount<=0)continue;
+
+  codes.push({code,type,amount});
+ }
+
+ return codes;
 }
 
-const text=await response.text();
+// REDEEM
+async function redeem(){
+ if(promoBusy)return;
 
-const codes=[];
+ const input=document.getElementById("promoInput");
+ const message=document.getElementById("promoMessage");
+ const button=document.getElementById("promoButton");
+ const code=input.value.trim();
 
-const blocks=text.match(/\{[^{}]*\}/g)||[];
+ if(!code){
+  message.textContent="Promocode kiriting.";
+  return;
+ }
 
-blocks.forEach(block=>{
+ promoBusy=true;
+ button.disabled=true;
+ button.textContent="CHECKING...";
 
-const inside=block.slice(1,-1).trim();
+ try{
+  const codes=await getCodes();
 
-const match=inside.match(
-/^(.+?)\s*-\s*\((EarnedRobux|Money)\)\s*\[(\d+(?:\.\d+)?)\]$/
-);
+  const found=codes.find(
+   x=>x.code.toLowerCase()===code.toLowerCase()
+  );
 
-if(!match)return;
+  if(!found){
+   message.textContent="Invalid Code!";
+   message.style.color="#ff9999";
+   return;
+  }
 
-codes.push({
-code:match[1].trim(),
-type:match[2],
-amount:Number(match[3])
-});
+  if(data.usedPromocodes.some(
+   x=>x.toLowerCase()===found.code.toLowerCase()
+  )){
+   message.textContent="Already Redeemed!";
+   message.style.color="#ff9999";
+   return;
+  }
 
-});
+  if(found.type==="EarnedRobux"){
+   data.robux+=found.amount;
+   addHistory("promoRobux",found.amount,{
+    status:"Claimed",
+    code:found.code
+   });
+  }else{
+   data.balance=Math.round((data.balance+found.amount)*100)/100;
+   addHistory("promoMoney",found.amount,{
+    status:"Claimed",
+    code:found.code
+   });
+  }
 
-return codes;
+  data.usedPromocodes.push(found.code);
+  save();
+  input.value="";
+
+  message.style.color="#43db91";
+  message.textContent="✓ Success! Reward: "+
+   (found.type==="Money"?money(found.amount):
+   found.amount.toLocaleString()+" R$");
+
+  render();
+
+ }catch(e){
+  console.error(e);
+  message.style.color="#ff9999";
+  message.textContent="GitHub bilan bog'lanib bo'lmadi. Internetni tekshiring.";
+ }finally{
+  promoBusy=false;
+  button.disabled=false;
+  button.textContent="REDEEM CODE";
+ }
 }
 
-// ==================================
-// REDEEM PROMOCODE
-// ==================================
-
-let redeeming=false;
-
-async function redeemPromocode(){
-
-if(redeeming)return;
-
-const input=document.getElementById("promoInput");
-const button=document.getElementById("promoButton");
-const message=document.getElementById("promoMessage");
-
-const code=input.value.trim();
-
-if(!code){
-message.textContent="Promocode kiriting!";
-message.className="message promo-error";
-return;
-}
-
-redeeming=true;
-button.disabled=true;
-button.textContent="CHECKING...";
-
-try{
-
-// GitHub'dan yangi ro'yxatni yuklash
-const codes=await getPromocodes();
-
-// Kodni topish
-const found=codes.find(
-item=>item.code.toLowerCase()===code.toLowerCase()
-);
-
-if(!found){
-
-message.textContent="Invalid Code - kod topilmadi.";
-message.className="message promo-error";
-return;
-
-}
-
-// Oldin ishlatilganligini tekshirish
-const used=data.usedPromocodes.some(
-item=>item.toLowerCase()===found.code.toLowerCase()
-);
-
-if(used){
-
-message.textContent="Already Redeemed - bu kod oldin ishlatilgan!";
-message.className="message promo-error";
-return;
-
-}
-
-// Robux mukofoti
-if(found.type==="EarnedRobux"){
-
-data.robux+=found.amount;
-
-createTransaction(
-"promoRobux",
-found.amount,
-Date.now(),
-{
-status:"Claimed",
-promoCode:found.code
-}
-);
-
-}
-
-// Dollar mukofoti
-else if(found.type==="Money"){
-
-data.balance=Math.round(
-(data.balance+found.amount)*100
-)/100;
-
-createTransaction(
-"promoMoney",
-found.amount,
-Date.now(),
-{
-status:"Claimed",
-promoCode:found.code
-}
-);
-
-}
-
-// Ishlatilgan kodni saqlash
-data.usedPromocodes.push(found.code);
-
-saveData();
-
-input.value="";
-
-message.innerHTML=
-'<span class="promo-success">✓ Successfully Redeemed!</span><br>'+
-'<span class="promo-code">'+found.code+'</span><br>'+
-'Reward: '+(
-found.type==="Money"
-?money(found.amount)
-:Number(found.amount).toLocaleString()+" R$"
-);
-
-message.className="message";
-
-render();
-
-}catch(error){
-
-console.error(error);
-
-message.textContent=
-"Xatolik! Internetni tekshiring yoki keyinroq urinib ko'ring.";
-
-message.className="message promo-error";
-
-}finally{
-
-redeeming=false;
-button.disabled=false;
-button.textContent="REDEEM CODE";
-
-}
-
-}
-
-// Enter tugmasi bilan redeem
 document.getElementById("promoInput").addEventListener("keydown",e=>{
-if(e.key==="Enter")redeemPromocode();
+ if(e.key==="Enter")redeem();
 });
 
-// ==================================
-// PROCESS PENDING TRANSACTIONS
-// ==================================
+// PENDING PROCESSOR
+function process(){
+ const now=Date.now();
+ let changed=false;
 
-function processTransactions(){
+ for(const tx of data.history){
+  if(tx.status!=="Pending"||now<tx.end)continue;
 
-const now=Date.now();
-let changed=false;
+  if(tx.type==="visa"){
+   if(data.balance>=tx.amount){
+    data.balance=Math.round((data.balance-tx.amount)*100)/100;
+    data.cardBalance=Math.round((data.cardBalance+tx.amount)*100)/100;
+    tx.status="Claimed";
+   }else{
+    tx.status="Cancelled";
+   }
+  }
 
-data.history.forEach(tx=>{
+  if(tx.type==="withdraw"){
+   const dollars=tx.amount*120/80000;
+   data.balance=Math.round((data.balance+dollars)*100)/100;
+   tx.status="Claimed";
+  }
 
-if(tx.status!=="Pending"||now<tx.endAt)return;
+  if(tx.type==="earn"){
+   data.robux+=10000;
+   tx.status="Claimed";
+   if(String(data.earningId)===String(tx.id)){
+    data.earningId=null;
+   }
+  }
 
-if(tx.type==="visa"){
+  tx.completed=now;
+  changed=true;
+ }
 
-const amount=Number(tx.amount);
-
-if(amount<=data.balance){
-
-data.balance=Math.round((data.balance-amount)*100)/100;
-data.cardBalance=Math.round((data.cardBalance+amount)*100)/100;
-tx.status="Claimed";
-
-}else{
-tx.status="Cancelled";
+ if(changed)save();
 }
 
-}
-
-else if(tx.type==="withdraw"){
-
-const dollars=Number(tx.amount)*120/80000;
-
-data.balance=Math.round((data.balance+dollars)*100)/100;
-tx.status="Claimed";
-
-}
-
-else if(tx.type==="earn"){
-
-data.robux+=10000;
-tx.status="Claimed";
-
-if(String(data.earningSession)===String(tx.id)){
-data.earningSession=null;
-}
-
-}
-
-tx.completedAt=now;
-changed=true;
-
-});
-
-if(changed)saveData();
-}
-
-// ==================================
 // HISTORY
-// ==================================
-
 function renderHistory(){
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
 
-const list=document.getElementById("historyList");
-list.innerHTML="";
+ if(!data.history.length){
+  list.innerHTML="<p>Hozircha tarix bo'sh.</p>";
+  return;
+ }
 
-if(data.history.length===0){
-list.innerHTML='<div class="empty">Hozircha tranzaksiyalar yo‘q.</div>';
-return;
+ for(const tx of data.history){
+  const item=document.createElement("div");
+  item.className="item";
+
+  const left=document.createElement("div");
+  const title=document.createElement("strong");
+  const date=document.createElement("small");
+  const status=document.createElement("div");
+
+  const right=document.createElement("div");
+  right.className="amount";
+
+  const titles={
+   visa:"VISA Transfer",
+   withdraw:"Robux Withdraw",
+   earn:"Earn Robux Session",
+   promoRobux:"Promocode: "+(tx.code||""),
+   promoMoney:"Promocode: "+(tx.code||"")
+  };
+
+  title.textContent=titles[tx.type]||"Transaction";
+  date.textContent=new Date(tx.created).toLocaleString();
+
+  if(tx.type==="visa")right.textContent="-"+money(tx.amount);
+  if(tx.type==="withdraw")right.textContent="-"+Number(tx.amount).toLocaleString()+" R$";
+  if(tx.type==="earn")right.textContent="+10,000 R$";
+  if(tx.type==="promoRobux")right.textContent="+"+Number(tx.amount).toLocaleString()+" R$";
+  if(tx.type==="promoMoney")right.textContent="+"+money(tx.amount);
+
+  if(tx.status==="Pending"){
+   status.className="pending";
+   status.textContent="PENDING";
+   const timer=document.createElement("div");
+   timer.className="timer";
+   timer.textContent=remaining(tx.end);
+   status.appendChild(timer);
+  }else{
+   status.className=tx.status==="Claimed"?"claimed":"pending";
+   status.textContent=tx.status==="Claimed"?"✓ CLAIMED":"CANCELLED";
+  }
+
+  left.append(title,date,status);
+  item.append(left,right);
+  list.append(item);
+ }
 }
 
-data.history.forEach(tx=>{
-
-const item=document.createElement("div");
-item.className="history-item";
-
-const info=document.createElement("div");
-const title=document.createElement("strong");
-const date=document.createElement("small");
-const status=document.createElement("div");
-const amount=document.createElement("div");
-
-if(tx.type==="visa"){
-
-title.textContent="VISA Transfer";
-amount.textContent="-"+money(tx.amount);
-
+function remaining(end){
+ const ms=Math.max(0,end-Date.now());
+ const h=Math.floor(ms/3600000);
+ const m=Math.floor(ms%3600000/60000);
+ const s=Math.floor(ms%60000/1000);
+ return String(h).padStart(2,"0")+"H : "+
+ String(m).padStart(2,"0")+"M : "+
+ String(s).padStart(2,"0")+"S";
 }
 
-else if(tx.type==="withdraw"){
-
-title.textContent="Robux Withdraw";
-amount.textContent="-"+Number(tx.amount).toLocaleString()+" R$";
-
-}
-
-else if(tx.type==="earn"){
-
-title.textContent="Earn Robux Session";
-amount.textContent="+10,000 R$";
-
-}
-
-else if(tx.type==="promoRobux"){
-
-title.textContent="Promocode: "+tx.promoCode;
-amount.textContent="+"+Number(tx.amount).toLocaleString()+" R$";
-
-}
-
-else if(tx.type==="promoMoney"){
-
-title.textContent="Promocode: "+tx.promoCode;
-amount.textContent="+"+money(tx.amount);
-
-}
-
-date.textContent=formatDate(tx.createdAt);
-
-if(tx.status==="Pending"){
-
-status.className="pending";
-status.textContent="PENDING";
-
-const timer=document.createElement("div");
-timer.className="timer";
-timer.textContent=getRemaining(tx.endAt);
-status.appendChild(timer);
-
-}
-
-else if(tx.status==="Claimed"){
-
-status.className="claimed";
-status.textContent="✓ CLAIMED";
-
-}
-
-else{
-
-status.className="cancelled";
-status.textContent="CANCELLED";
-
-}
-
-amount.className="amount";
-amount.style.color="#43db91";
-
-info.append(title,date,status);
-item.append(info,amount);
-list.appendChild(item);
-
-});
-
-}
-
-// ==================================
 // RENDER
-// ==================================
-
 function render(){
+ document.getElementById("balance").textContent=money(data.balance);
+ document.getElementById("robux").textContent=data.robux.toLocaleString()+" R$";
+ document.getElementById("withdrawRobux").textContent=data.robux.toLocaleString()+" R$";
+ document.getElementById("cardBalance").textContent=money(data.cardBalance);
+ document.getElementById("visaAvailable").textContent=money(data.balance);
+ document.getElementById("cardNumber").textContent=data.last4?
+  "**** **** **** "+data.last4:"**** **** **** ----";
 
-document.getElementById("mainBalance").textContent=money(data.balance);
+ const session=data.history.find(
+  x=>String(x.id)===String(data.earningId)
+ );
 
-document.getElementById("mainRobux").textContent=
-Number(data.robux).toLocaleString()+" R$";
+ const eb=document.getElementById("earnButton");
 
-document.getElementById("earnBalance").textContent=
-Number(data.robux).toLocaleString()+" R$";
+ if(session&&session.status==="Pending"){
+  document.getElementById("earnMessage").textContent="Session Running";
+  document.getElementById("earnTimer").textContent=remaining(session.end);
+  eb.disabled=true;
+  eb.textContent="SESSION RUNNING";
+ }else{
+  document.getElementById("earnMessage").textContent="Yangi sessiya boshlashingiz mumkin.";
+  document.getElementById("earnTimer").textContent="";
+  eb.disabled=false;
+  eb.textContent="Start Earning";
+ }
 
-document.getElementById("withdrawRobux").textContent=
-Number(data.robux).toLocaleString()+" R$";
-
-document.getElementById("cardBalance").textContent=
-money(data.cardBalance);
-
-document.getElementById("transferBalance").textContent=
-money(data.balance);
-
-document.getElementById("visaNumber").textContent=
-data.cardLast4?"**** **** **** "+data.cardLast4:"**** **** **** ----";
-
-const session=data.history.find(
-t=>String(t.id)===String(data.earningSession)
-);
-
-const earnStatus=document.getElementById("earnStatus");
-const earnTimer=document.getElementById("earnTimer");
-const earnButton=document.getElementById("earnButton");
-
-if(session&&session.status==="Pending"){
-
-earnStatus.textContent="Demo earning sessiyasi davom etmoqda!";
-earnTimer.textContent=getRemaining(session.endAt);
-earnButton.disabled=true;
-earnButton.textContent="Session Running";
-
-}else{
-
-earnStatus.textContent="Yangi demo sessiyani boshlashingiz mumkin.";
-earnTimer.textContent="";
-earnButton.disabled=false;
-earnButton.textContent="Start Earning";
-
+ renderHistory();
 }
 
-renderHistory();
-
-}
-
-// ==================================
 // START
-// ==================================
-
-function updateApp(){
-processTransactions();
-render();
+function update(){
+ process();
+ render();
 }
-
-updateApp();
-
-setInterval(updateApp,1000);
-
+update();
+setInterval(update,1000);
 document.addEventListener("visibilitychange",()=>{
-if(!document.hidden)updateApp();
+ if(!document.hidden)update();
 });
-
-window.addEventListener("pagehide",saveData);
-
+window.addEventListener("pagehide",save);
 </script>
 </body>
- </html>
- 
+</html>
